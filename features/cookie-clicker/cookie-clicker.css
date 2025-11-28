@@ -1,0 +1,241 @@
+/* First version of styles.css created by ChatGPT. */
+/* I would say: The AI worked harder on this part than me! 💖*/
+:root {
+  --bg: #e7d7b7;
+  --panel: #f1e2c5;
+  --accent: #d9c4a2;
+  --text: #5b4633;
+  --card-bg: #d8c7a7;
+  --slot1: #e3b59c;
+  --slot2: #98b4d8;
+}
+
+body {
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  text-align: center;
+  background: var(--bg, white);
+  color: var(--text, black);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.screen {
+  width: 960px;
+  max-width: 100%;
+  padding: 40px 48px 48px;
+  background: repeating-linear-gradient(0deg,
+      #efdcc0 0,
+      #efdcc0 12px,
+      #f4e5cc 12px,
+      #f4e5cc 24px);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(88, 65, 45, 0.2);
+}
+
+h1 {
+  margin-bottom: 40px;
+}
+
+.players {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.player {
+  border: 2px solid #000;
+  border-radius: 6px;
+  padding: 20px;
+  width: 250px;
+  text-align: left;
+  margin: 10px;
+}
+
+.cookies {
+  margin: 10px 0;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.bar {
+  display: flex;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.bar .green {
+  background: #9fd89f;
+  width: 100%;
+}
+
+.bar .red {
+  background: #d48d8d;
+  width: 0%;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttons button {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bake {
+  background: #9a7787;
+  color: white;
+}
+
+.smack {
+  background: #e4afb0;
+  color: white;
+}
+
+.consume {
+  background: #e8b08d;
+  color: white;
+}
+
+.buttons button:hover {
+  opacity: 0.8;
+}
+
+.player-container {
+  display: flex;
+  justify-content: center;
+}
+
+#gameOver {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #3e2f1c;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: "IM Fell English SC", serif;
+  animation: zoomIn 1s ease-in-out;
+}
+
+#gameOver::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("../../public/Backgrounds/WoodBackground.jpeg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.6);
+  z-index: -1;
+}
+
+#gameOverText {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #f4e1c1;
+  text-shadow: 5px 5px 10px rgba(0, 0, 0, 0.8), -2px -2px 0 #000,
+    2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+  margin-bottom: 30px;
+  padding: 20px 40px;
+  line-height: 1.1;
+}
+
+#gameOverDetails {
+  font-size: 1.8rem;
+  color: #f4e1c1;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+  max-width: 800px;
+  margin-bottom: 40px;
+  padding: 15px 30px;
+  text-align: center;
+  margin: 0 auto 40px auto;
+}
+
+#goBack {
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  border: 2px solid #f4e1c1;
+  border-radius: 12px;
+  background: rgba(62, 47, 28, 0.6);
+  color: #f4e1c1;
+  cursor: pointer;
+  font-family: "IM Fell English SC", serif;
+  transition: all 0.3s ease;
+}
+
+#goBack:hover {
+  background: rgba(62, 47, 28, 0.9);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(244, 225, 193, 0.7);
+}
+
+.screen-header {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.screen-header h1 {
+  font-size: 2rem;
+  text-align: center;
+  margin: 0;
+  color: var(--text);
+}
+
+.go-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--text);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(88, 65, 45, 0.1);
+}
+
+.go-back:hover {
+  background: #7a5e45;
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.player-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f4e1c1;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absolute Monopoly</title>
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <link rel="stylesheet" href="./absolute-monopoly.css" />
+  <script type="module" defer src="./absolute-monopoly.js"></script>
+</head>
+
+<body>
+  <div class="screen">
+    <div class="screen-header">
+      <h1>Build the World's Sweetest Empire</h1>
+      <button id="go-back" class="go-back">Go Back</button>
+    </div>
+
+    <div class="main-content">
+      <div class="player-card">
+        <div class="avatar"></div>
+        <h2>Player 1 Name</h2>
+        <div class="stats">
+          <p>STATS</p>
+          <ul>
+            <li>..............</li>
+            <li>..............</li>
+            <li>..............</li>
+          </ul>
+        </div>
+        <div class="items">
+          <p>ITEMS</p>
+          <p>🍭🍬 Candies 🍭🍬</p>
+        </div>
+      </div>
+
+      <div class="business-manufacturing">
+        <input type="button" class="make-item-btn" value="Make Item" />
+
+        <div class="section">
+          <p class="section-title">BUSINESS</p>
+          <p id="funds">Available Funds:</p>
+          <p id="inventory">Unsold Inventory:</p>
+          <p id="demand">Public Demand:</p>
+          <p id="price">Price per Item:</p>
+          <input type="button" class="lower-price-btn" value="➖" />
+          <input type="button" class="raise-price-btn" value="➕" />
+        </div>
+
+        <div class="section">
+          <p class="section-title">MANUFACTURING</p>
+          <p>Items per Second:</p>
+          <p id="cacao">Remaining Raw Ingredient:</p>
+          <input type="button" class="purchase-RawMaterial-btn" value="Purchase ($____)" />
+          <p id="factory">Factories:</p>
+          <input type="button" class="purchase-Factory-btn" value="Purchase ($____)" />
+        </div>
+      </div>
+
+      <div class="npc">
+        <div class="speech-bubble">
+          I'll be there to guide you through mistakes & good moves!
+        </div>
+        <div class="npc-avatar"></div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

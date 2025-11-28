@@ -1,0 +1,65 @@
+<!-- I generate the boil plate with Ctrl + I -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bake or Be Baked</title>
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <link rel="stylesheet" href="./cookie-clicker.css" />
+  <script type="module" defer src="../../constants/players.js"></script>
+  <script type="module" defer src="./cookie-clicker.js"></script>
+</head>
+
+<body>
+  <div class="screen">
+    <div class="screen-header">
+      <h1>🥐 Bake or Be Baked</h1>
+      <button id="go-back" class="go-back">Go Back</button>
+    </div>
+    <div class="player-container" id="game">
+      <div class="player">
+        <img id="imgP1" src="" alt="Player 1" class="player-img" />
+        <h2 id="nameP1"></h2>
+        <div class="cookies" id="cookiesP1">Total Cookies: 0</div>
+        <div class="bar">
+          <div class="green" id="greenP1"></div>
+          <div class="red" id="redP1"></div>
+        </div>
+        <div class="buttons">
+          <button class="bake" id="bakeP1">Bake 👩🏻‍🍳</button>
+          <button class="smack" id="smackP1">Smack 👊</button>
+          <button class="consume" id="consumeP1">Consume 🍽️</button>
+        </div>
+      </div>
+
+      <div class="player">
+        <img id="imgP2" src="" alt="Player 2" class="player-img" />
+        <h2 id="nameP2"></h2>
+        <div class="cookies" id="cookiesP2">Total Cookies: 0</div>
+        <div class="bar">
+          <div class="green" id="greenP2"></div>
+          <div class="red" id="redP2"></div>
+        </div>
+        <div class="buttons">
+          <button class="bake" id="bakeP2">Bake 👩🏻‍🍳</button>
+          <button class="smack" id="smackP2">Smack 👊</button>
+          <button class="consume" id="consumeP2">Consume 🍽️</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameOver" style="display: none; text-align: center">
+      <!-- I didn't create new element directly in JavaScript, because I wanted them in the div element (class="gameOver"), and I wasn't sure with the appendChild()! -->
+      <p id="gameOverText"></p>
+      <p id="gameOverDetails"></p>
+      <!-- I looked online for the "window.location.href='../main-menu/main-menu.html'", because I really was not sure how to do that! -->
+      <button id="goBack" onclick="window.location.href='../main-menu/main-menu.html'">
+        Main Menu
+      </button>
+    </div>
+  </div>
+</body>
+
+</html>

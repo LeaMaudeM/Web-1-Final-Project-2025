@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background-image: url("../../public/Backgrounds/Map.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.house {
+  width: 100px;
+  height: auto;
+  cursor: pointer;
+  position: absolute;
+}
+
+.house:hover {
+  opacity: 0.8;
+}
+
+#house1 {
+  top: 35%;
+  left: 31%;
+}
+
+#house2 {
+  top: 45%;
+  left: 52%;
+}
+
+#house3 {
+  top: 17%;
+  left: 41%;
+}

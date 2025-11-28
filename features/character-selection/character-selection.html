@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Melee Selection Mock</title>
+  <link rel="stylesheet" href="./character-selection.css" />
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script type="module" defer src="./character-selection.js"></script>
+</head>
+
+<body>
+  <div class="screen">
+    <header>
+      <h1>Absolute Monopoly</h1>
+      <div class="mode-banner">Choose your FIGHTER!</div>
+      <div class="instructions">
+        <p>Welcome! Here are some things to know before starting:</p>
+        <ol>
+          <li>
+            You can only go to the next page with one player (Player 1 ||
+            Guest).
+          </li>
+          <li>
+            The player must be 16+ years old.
+          </li>
+          <li>
+            You <strong>MUST</strong> enter an age for the player (click on
+            the player slot to enter inputs at the back of it!).
+          </li>
+          <li>Have fun!</li>
+        </ol>
+      </div>
+    </header>
+
+    <form id="character-form" action="../main-menu/main-menu.html" method="post">
+      <div class="character-grid">
+        <!-- Characters will be dynamically inserted here -->
+      </div>
+
+      <div class="slots">
+        <div class="slot-container">
+          <div class="player-label">Player 1</div>
+          <div class="slot-flip" id="p1Flip">
+            <div class="slot-inner">
+              <div class="slot front" id="p1Front" data-player="P1"></div>
+              <div class="slot back" id="p1Slot" data-player="P1">
+                <div class="player-setup">
+                  <label>
+                    Identifier:
+                    <input type="text" name="playerIdentifier" />
+                  </label>
+                  <label>
+                    Age:
+                    <input type="number" id="p1Age" name="age" min="0" />
+                  </label>
+                  <label>
+                    Resilience:
+                    <input type="number" name="resilience" min="0" max="100" />
+                  </label>
+                  <label>
+                    Exhaustion:
+                    <input type="number" name="exhaustion" min="0" max="100" />
+                  </label>
+                  <label>
+                    Defense:
+                    <input type="number" name="defense" min="0" max="100" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot-container">
+          <div class="player-label">Guest</div>
+          <div class="slot-flip" id="p2Flip">
+            <div class="slot-inner">
+              <div class="slot front" id="p2Front" data-player="P2"></div>
+              <div class="slot back" id="p2Slot" data-player="P2">
+                <div class="player-setup">
+                  <label>
+                    Identifier:
+                    <input type="text" name="playerIdentifier" />
+                  </label>
+                  <label>
+                    Age:
+                    <input type="number" id="p2Age" name="age" min="0" />
+                  </label>
+                  <label>
+                    Resilience:
+                    <input type="number" name="resilience" min="0" max="100" />
+                  </label>
+                  <label>
+                    Exhaustion:
+                    <input type="number" name="exhaustion" min="0" max="100" />
+                  </label>
+                  <label>
+                    Defense:
+                    <input type="number" name="defense" min="0" max="100" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-choice">
+        <p>Choose your player:</p>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="playerSlot" value="P1" checked />
+            <span class="radio-custom"></span>
+            Player 1
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="playerSlot" value="P2" />
+            <span class="radio-custom"></span>
+            Guest
+          </label>
+        </div>
+      </div>
+
+      <p class="error"></p>
+
+      <input type="submit" value="GO!" />
+    </form>
+  </div>
+</body>
+
+</html>

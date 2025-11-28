@@ -1,0 +1,31 @@
+body {
+      background: #e7d7b7;
+      font-family: "Nunito", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #5b4633;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #5b4633;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      background: #5b4633;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #7a5e45;
+    }
