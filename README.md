@@ -14,12 +14,8 @@ However, I need to wait 72 hours to be able to use the educational benefits, mea
 
 API:
 
-- [Link to my chosen API](https://www.dnd5eapi.co/)
+- [Link to my chosen API (D&D 5e API)](https://www.dnd5eapi.co/)
 
 Design Plans:
 
-- [Link to your Figma Designs](https://www.figma.com/design/7EYSPxN6atjigAExgZU9ro/Web-1-Designs-%E2%80%93-December-2025?node-id=1-1019&p=f&t=8VoXWOPzJDp4DsmM-0)
-
-Additional Resources:
-
-- Provide a list of resources with their links
+- [Link to my Figma Designs](https://www.figma.com/design/7EYSPxN6atjigAExgZU9ro/Web-1-Designs-%E2%80%93-December-2025?node-id=1-1019&p=f&t=8VoXWOPzJDp4DsmM-0)
