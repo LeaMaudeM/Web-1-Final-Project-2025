@@ -41,23 +41,22 @@ const purchaseMaterialBtn = document.querySelector('.purchase-RawMaterial-btn');
 const purchaseFactoryBtn = document.querySelector('.purchase-Factory-btn');
 const message = document.querySelector(".speech-bubble");
 
-const playerOne = JSON.parse(localStorage.getItem("playerOne"));
-const playerTwo = JSON.parse(localStorage.getItem("playerTwo"));
+const activePlayer = JSON.parse(localStorage.getItem("activePlayer"));
 
 const avatar = document.querySelector(".player-card .avatar");
 const playerName = document.querySelector(".player-card h2");
 const statsList = document.querySelector(".player-card .stats ul");
 
-if (playerOne) {
-  avatar.style.backgroundImage = `url(${playerOne.img})`;
+if (activePlayer) {
+  avatar.style.backgroundImage = `url(${activePlayer.img})`;
   avatar.style.backgroundSize = "cover";
   avatar.style.backgroundPosition = "center";
-  playerName.textContent = playerOne.identifier || playerOne.name;
+  playerName.textContent = activePlayer.identifier || activePlayer.name;
 
   const stats = [
-    `Resilience: ${playerOne.stats.resilience}`,
-    `Exhaustion: ${playerOne.stats.exhaustion}`,
-    `Defense: ${playerOne.stats.defense}`,
+    `Resilience: ${activePlayer.stats.resilience}`,
+    `Exhaustion: ${activePlayer.stats.exhaustion}`,
+    `Defense: ${activePlayer.stats.defense}`,
   ];
 
   while (statsList.firstChild) {
