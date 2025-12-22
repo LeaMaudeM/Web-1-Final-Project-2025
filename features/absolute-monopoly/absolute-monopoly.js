@@ -3,10 +3,10 @@
 let startingFunds = 0;
 let startingInventory = 0;
 let startingPublicDemand = 100;
-let startingPricePerItem = 0.10;
+let startingPricePerItem = 0.1;
 let startingRawMaterial = 100;
 let unitsBought = 0;
-let margin = 0.10 // Profit per item.
+let margin = 0.1; // Profit per item.
 let factory = 0;
 let factoryCost = (50).toFixed(2);
 
@@ -34,11 +34,11 @@ const pricePerItem = document.querySelector("#price");
 const rawMaterial = document.querySelector("#cacao");
 const factories = document.querySelector("#factory");
 
-const makeItemBtn = document.querySelector('.make-item-btn');
-const raisePriceBtn = document.querySelector('.raise-price-btn');
-const lowerPriceBtn = document.querySelector('.lower-price-btn');
-const purchaseMaterialBtn = document.querySelector('.purchase-RawMaterial-btn');
-const purchaseFactoryBtn = document.querySelector('.purchase-Factory-btn');
+const makeItemBtn = document.querySelector(".make-item-btn");
+const raisePriceBtn = document.querySelector(".raise-price-btn");
+const lowerPriceBtn = document.querySelector(".lower-price-btn");
+const purchaseMaterialBtn = document.querySelector(".purchase-RawMaterial-btn");
+const purchaseFactoryBtn = document.querySelector(".purchase-Factory-btn");
 const message = document.querySelector(".speech-bubble");
 
 const activePlayer = JSON.parse(localStorage.getItem("activePlayer"));
@@ -46,6 +46,20 @@ const activePlayer = JSON.parse(localStorage.getItem("activePlayer"));
 const avatar = document.querySelector(".player-card .avatar");
 const playerName = document.querySelector(".player-card h2");
 const statsList = document.querySelector(".player-card .stats ul");
+
+// MOVE AFTERWARDS
+let spellList = [];
+
+async function loadSpells() {
+  try {
+    const response = await fetch("https://www.dnd5eapi.co/api/spells");
+    const data = await response.json();
+    spellList = data.results;
+    console.log("Spells loaded:", spellList.length);
+  } catch (error) {
+    console.error("Error loading spells:", error);
+  }
+}
 
 if (activePlayer) {
   avatar.style.backgroundImage = `url(${activePlayer.img})`;
@@ -74,8 +88,12 @@ if (activePlayer) {
 function updateStats() {
   funds.textContent = `Available Funds: $ ${startingFunds.toFixed(2)}`;
   inventory.textContent = `Unsold Inventory: ${startingInventory}`;
-  publicDemand.textContent = `Public Demand: ${startingPublicDemand.toFixed(2)}%`;
-  pricePerItem.textContent = `Price Per Item: $ ${startingPricePerItem.toFixed(2)}`;
+  publicDemand.textContent = `Public Demand: ${startingPublicDemand.toFixed(
+    2
+  )}%`;
+  pricePerItem.textContent = `Price Per Item: $ ${startingPricePerItem.toFixed(
+    2
+  )}`;
   rawMaterial.textContent = `Remaining Raw Ingredient: ${startingRawMaterial}`;
   factories.textContent = `Factories: ${factory}`;
   const cost = (20 + unitsBought * 5).toFixed(2);
@@ -84,11 +102,14 @@ function updateStats() {
 }
 
 function updatePublicDemand() {
-  const startingPrice = 0.10; // This is the reference price!
+  const startingPrice = 0.1; // This is the reference price!
   const priceStretchPro = 50;
   const inventoryStretchPro = 0.5;
   // I made up a formula to make the public demand responsive and change dynamically depending of the game state.
-  startingPublicDemand = 100 - (startingPricePerItem - startingPrice) * priceStretchPro + startingInventory * inventoryStretchPro;
+  startingPublicDemand =
+    100 -
+    (startingPricePerItem - startingPrice) * priceStretchPro +
+    startingInventory * inventoryStretchPro;
 }
 
 function makeItem() {
@@ -156,7 +177,10 @@ function sellCandies() {
   if (startingInventory > 0) {
     updatePublicDemand();
 
-    const itemsSold = Math.min(startingInventory, Math.floor(startingInventory * (startingPublicDemand / 100)));
+    const itemsSold = Math.min(
+      startingInventory,
+      Math.floor(startingInventory * (startingPublicDemand / 100))
+    );
 
     const transaction = itemsSold * startingPricePerItem;
 
@@ -167,26 +191,28 @@ function sellCandies() {
 
     if (!reached100Dollars && startingFunds >= 100) {
       reached100Dollars = true;
-      showMessage("You have reached $100! Great start !!💰")
+      showMessage("You have reached $100! Great start !!💰");
     }
     if (!reached500Dollars && startingFunds >= 500) {
       reached500Dollars = true;
-      showMessage("$500 earned! Business is thriving !🔥")
+      showMessage("$500 earned! Business is thriving !🔥");
     }
     if (!reached1000Dollars && startingFunds >= 1000) {
       reached1000Dollars = true;
-      showMessage("$1000 ! You are now an industrial master! 👩‍🏭")
+      showMessage("$1000 ! You are now an industrial master! 👩‍🏭");
     }
     if (!reached10000Dollars && startingFunds >= 10000) {
       reached10000Dollars = true;
-      showMessage("👑 $10 000 ! You are an ABSOLUTE MONOPOLY!")
+      showMessage("👑 $10 000 ! You are an ABSOLUTE MONOPOLY!");
     }
   }
 }
 
 function buyFactory() {
   if (startingFunds < factoryCost) {
-    showMessage("You can't afford a factory yet! Still some manual work to do :)");
+    showMessage(
+      "You can't afford a factory yet! Still some manual work to do :)"
+    );
     return;
   }
 
@@ -196,15 +222,15 @@ function buyFactory() {
     factoryCost = Math.floor(factoryCost * 1.15).toFixed(2);
     updateStats();
 
-    if (!buildOneFactory && factoryCount >= 1) {
+    if (!buildOneFactory && factory >= 1) {
       buildOneFactory = true;
       showMessage("🏭 Your first factory is up and running!");
     }
-    if (!buildFiveFactory && factoryCount >= 5) {
+    if (!buildFiveFactory && factory >= 5) {
       buildOneFactory = true;
       showMessage("Five factories producing nonstop! ⚙️");
     }
-    if (!buildTenFactory && factoryCount >= 10) {
+    if (!buildTenFactory && factory >= 10) {
       buildOneFactory = true;
       showMessage("Ten factories! You’re an empire now! 🚨");
     }
@@ -215,8 +241,9 @@ function showMessage(text) {
   message.textContent = text;
   // This makes it disappears after 2.5 seconds!!
   setTimeout(() => {
-    message.textContent = "I'll be there to guide you through mistakes & good moves!";
-  }, 3000)
+    message.textContent =
+      "I'll be there to guide you through mistakes & good moves!";
+  }, 5000);
 }
 
 // The following are used to AUTOMATICALLY sell and create items (with the factories!) --> Really wanted to make my game look like the OG game! ;)
@@ -232,7 +259,7 @@ setInterval(() => {
     startingRawMaterial -= itemsProduced;
     updateStats();
   }
-}, 1500)
+}, 1500);
 
 // Event listeners!
 makeItemBtn.addEventListener("click", makeItem);
@@ -241,6 +268,7 @@ raisePriceBtn.addEventListener("click", raisePrice);
 purchaseMaterialBtn.addEventListener("click", purchaseRawIngredient);
 purchaseFactoryBtn.addEventListener("click", buyFactory);
 
+loadSpells();
 updateStats();
 
 // To go back to Main Menu
