@@ -1,4 +1,8 @@
 import { PLAYER_ONE, PLAYER_TWO } from "../../constants/players.js";
+
+let moneyEarned = 0;
+let moneyActive = true;
+
 /* I added this function to display the name and image of each player without hardcoding!😅 */
 function showPlayerInfo(player) {
   const nameElement = document.querySelector(`#name${player.id}`);
@@ -6,6 +10,12 @@ function showPlayerInfo(player) {
 
   nameElement.textContent = player.playerIdentifier;
   imgElement.src = player.imgSource;
+}
+
+function updateEarnedMoney() {
+  document.querySelector(
+    "#moneyEarned"
+  ).textContent = `Money in Bank : ${moneyEarned}`;
 }
 
 showPlayerInfo(PLAYER_ONE);
@@ -42,13 +52,21 @@ function displayStats(player) {
 
 function bake(player) {
   player.updateScore(5);
+  if (moneyActive) {
+    moneyEarned += 1;
+  }
   displayStats(player);
+  updateEarnedMoney();
   gameOver();
 }
 
 function smack(player) {
   player.loseHealth(15);
+  if (moneyActive) {
+    moneyEarned += 2;
+  }
   displayStats(player);
+  updateEarnedMoney();
   gameOver();
 }
 
@@ -61,6 +79,10 @@ function consume(player) {
 
     if (player.totalHealth > 100) {
       player.totalHealth = 100;
+    }
+
+    if (moneyActive) {
+      moneyEarned += 5;
     }
   } else {
     alert(`${player.id} doesn't have enough cookies to consume!`);
@@ -95,6 +117,7 @@ function gameOver() {
   }
 
   if (winner !== null) {
+    moneyActive = false;
     const gameOverElement = document.querySelector("#gameOver");
     const gameOverText = document.querySelector("#gameOverText");
     const gameOverDetails = document.querySelector("#gameOverDetails");
