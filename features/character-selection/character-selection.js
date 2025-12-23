@@ -105,7 +105,7 @@ function renderPage() {
   characters.forEach(async (character) => {
     const mySon = await fetchCharacters(character);
     const html = renderCharacter(mySon);
-    $(".character-grid").append(html);
+    document.querySelector(".character-grid").append(html);
   });
 }
 
@@ -279,6 +279,7 @@ form.addEventListener("submit", (event) => {
     localStorage.setItem("activePlayer", JSON.stringify(playerTwoData));
   }
 
+  console.log("Starting game with selected character(s)...");
   window.location.href = "../main-menu/main-menu.html";
 });
 
