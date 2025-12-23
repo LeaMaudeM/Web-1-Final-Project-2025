@@ -194,8 +194,11 @@ document.querySelector(".character-grid").addEventListener("click", (event) => {
 });
 
 form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  error.textContent = "";
+
   if (p1SelectedName === "" && p2SelectedName === "") {
-    event.preventDefault();
     error.textContent =
       "Please select a character for your player before starting playing! 🎮";
     return;
@@ -213,7 +216,6 @@ form.addEventListener("submit", (event) => {
 
   if (selectedPlayer === "P1") {
     if (p1Age < 16) {
-      event.preventDefault();
       error.textContent = "Player 1 must be at least 16 years old! 🚫";
       return;
     }
@@ -246,7 +248,6 @@ form.addEventListener("submit", (event) => {
     localStorage.setItem("activePlayer", JSON.stringify(playerOneData));
   } else if (selectedPlayer === "P2") {
     if (p2Age < 16) {
-      event.preventDefault();
       error.textContent = "Guest must be at least 16 years old! 🚫";
       return;
     }
@@ -277,6 +278,8 @@ form.addEventListener("submit", (event) => {
 
     localStorage.setItem("activePlayer", JSON.stringify(playerTwoData));
   }
+
+  window.location.href = "../main-menu/main-menu.html";
 });
 
 slotFlips.forEach((flip) => {
