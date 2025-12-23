@@ -432,6 +432,7 @@ body {
 
 .screen {
   width: 1000px;
+  position: relative;
 }
 
 h1 {
@@ -610,4 +611,38 @@ h1 {
 
 .go-back:hover {
   background: #7a5e45;
+}
+
+.money-display {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+
+  padding: 8px 16px;
+
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 4px 10px rgba(88, 65, 45, 0.18);
+}
+
+.money-emoji {
+  font-size: 1.4rem;
+}
+
+.money-amount {
+  min-width: 40px;
+  text-align: right;
 }

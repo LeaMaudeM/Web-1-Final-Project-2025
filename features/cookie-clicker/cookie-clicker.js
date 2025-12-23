@@ -13,9 +13,7 @@ function showPlayerInfo(player) {
 }
 
 function updateEarnedMoney() {
-  document.querySelector(
-    "#moneyEarned"
-  ).textContent = `Money in Bank : ${moneyEarned}`;
+  document.querySelector("#moneyEarned").textContent = ` ${moneyEarned}`;
 }
 
 showPlayerInfo(PLAYER_ONE);

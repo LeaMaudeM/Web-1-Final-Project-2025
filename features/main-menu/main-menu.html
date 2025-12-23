@@ -1,28 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./main-menu.css" />
+    <title>Entry Point for Mini Games</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./main-menu.css" />
-  <title>Entry Point for Mini Games</title>
-</head>
+  <body>
+    <div class="screen">
+      <div class="screen-header">
+        <div class="money-display">
+          <span class="money-emoji">🪙</span>
+          <span class="money-amount" id="moneyEarned">0</span>
+        </div>
+      </div>
 
-<body>
-  <a href="../cookie-clicker/cookie-clicker.html">
-    <img id="house1" class="house" src="../../public/Houses/House 1 - Bake or Be Baked.png"
-      alt="House 1 - Bake or Be Baked" title="Bake or Be Baked" />
-  </a>
+      <div class="menu-houses">
+        <a href="../cookie-clicker/cookie-clicker.html">
+          <img
+            id="house1"
+            class="house"
+            src="../../public/Houses/House 1 - Bake or Be Baked.png"
+            alt="Bake or Be Baked"
+          />
+        </a>
 
-  <a href="../absolute-monopoly/absolute-monopoly.html">
-    <img id="house2" class="house" src="../../public/Houses/House 2 - Absolute Monopoly.png"
-      alt="House 2 - Absolute Monopoly" title="Absolute Monopoly" />
-  </a>
+        <a href="../absolute-monopoly/absolute-monopoly.html">
+          <img
+            id="house2"
+            class="house"
+            src="../../public/Houses/House 2 - Absolute Monopoly.png"
+            alt="Absolute Monopoly"
+          />
+        </a>
 
-  <a href="../the-shop/the-shop.html">
-    <img id="house3" class="house" src="../../public/Houses/House 3 - The Shop.png" alt="House 3 - The Shop"
-      title="The Shop" />
-  </a>
-</body>
-
+        <a href="../the-shop/the-shop.html">
+          <img
+            id="house3"
+            class="house"
+            src="../../public/Houses/House 3 - The Shop.png"
+            alt="The Shop"
+          />
+        </a>
+      </div>
+    </div>
+  </body>
 </html>

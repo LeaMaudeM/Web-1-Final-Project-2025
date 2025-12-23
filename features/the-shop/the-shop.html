@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Shop</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Shop</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="./styles.css" />
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script type="module" src="./the-shop.js" defer></script>
+  </head>
 
-  <script type="module" src="./the-shop.js" defer></script>
-</head>
-
-<body>
-  <div class="screen">
-    <div class="screen-header">
-      <h1>👜 The Shop</h1>
-      <button id="go-back" class="go-back">Go Back</button>
+  <body>
+    <div class="screen">
+      <div class="screen-header">
+        <h1>👜 The Shop</h1>
+        <button id="go-back" class="go-back">Go Back</button>
+      </div>
+      <div class="money-display">
+        <span class="money-emoji">🪙</span>
+        <span class="money-amount" id="moneyAmount">0</span>
+      </div>
+      <div id="shop"></div>
     </div>
-    <div id="shop"></div>
-  </div>
-</body>
-
+  </body>
 </html>
