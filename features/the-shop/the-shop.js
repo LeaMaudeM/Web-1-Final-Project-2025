@@ -2,10 +2,17 @@
 // Import the items from the items.js script.
 import { ITEMS } from "../../constants/items.js";
 
+let moneyEarned = Number(localStorage.getItem("moneyEarned")) || 0;
+
 const moneyDisplay = document.querySelector("#moneyEarned");
 moneyDisplay.textContent = Number(localStorage.getItem("moneyEarned")) || 0;
 
 const shop = $("#shop");
+
+function updateMoneyDisplay() {
+  moneyDisplay.textContent = moneyEarned;
+  localStorage.setItem("moneyEarned", moneyEarned);
+}
 
 // Create the items DYNAMICALLY - Almost no HTML in the HTML file!
 // Using strict.
@@ -35,7 +42,11 @@ ITEMS.forEach((itemData) => {
     .text(`(${itemData.rating.count} reviews)`);
   priceRating.append(price, rating, reviews);
 
-  const button = $("<button>").addClass("purchase").text("Add to Cart");
+  const button = $("<button>")
+    .addClass("purchase")
+    .text("Buy")
+    .data("price", itemData.price)
+    .data("item", itemData);
   bottom.append(priceRating, button);
 
   div.append(img, info, bottom);
@@ -90,7 +101,23 @@ $("#go-back").on("click", () => {
   window.location.href = "../main-menu/main-menu.html";
 });
 
-$(".purchase").on("click", function (event) {
-  event.preventDefault();
-  window.location.href = "./cart.html";
+$("#shop").on("click", ".purchase", function () {
+  const price = $(this).data("price");
+  const item = $(this).data("item");
+
+  if (moneyEarned < price) {
+    alert("❌ Not enough money!");
+    return;
+  }
+
+  // Spend money
+  moneyEarned -= price;
+  updateMoneyDisplay();
+
+  // Save to cart
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(item);
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert(`✅ ${item.title} added to cart!`);
 });
