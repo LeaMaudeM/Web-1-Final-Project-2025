@@ -1,7 +1,9 @@
 "use strict"; // Love it ❤️
-
 // Import the items from the items.js script.
 import { ITEMS } from "../../constants/items.js";
+
+const moneyDisplay = document.querySelector("#moneyEarned");
+moneyDisplay.textContent = Number(localStorage.getItem("moneyEarned")) || 0;
 
 const shop = $("#shop");
 

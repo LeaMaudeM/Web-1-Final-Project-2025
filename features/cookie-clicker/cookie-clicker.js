@@ -1,9 +1,11 @@
 import { PLAYER_ONE, PLAYER_TWO } from "../../constants/players.js";
 
-let moneyEarned = 0;
 let moneyActive = true;
 
-/* I added this function to display the name and image of each player without hardcoding!😅 */
+// Load money from localStorage when the page loads
+let moneyEarned = Number(localStorage.getItem("moneyEarned")) || 0;
+updateEarnedMoney();
+
 function showPlayerInfo(player) {
   const nameElement = document.querySelector(`#name${player.id}`);
   const imgElement = document.querySelector(`#img${player.id}`);
@@ -14,6 +16,7 @@ function showPlayerInfo(player) {
 
 function updateEarnedMoney() {
   document.querySelector("#moneyEarned").textContent = ` ${moneyEarned}`;
+  localStorage.setItem("moneyEarned", moneyEarned);
 }
 
 showPlayerInfo(PLAYER_ONE);
@@ -27,32 +30,20 @@ function displayStats(player) {
   cookieElement.textContent = `Total Cookies: ${player.totalScore}`;
 
   let healthPercentage = player.totalHealth;
-  if (healthPercentage > 100) {
-    healthPercentage = 100;
-  }
-  if (healthPercentage < 0) {
-    healthPercentage = 0;
-  }
+  if (healthPercentage > 100) healthPercentage = 100;
+  if (healthPercentage < 0) healthPercentage = 0;
 
   let totalCookies = player.totalScore;
-  if (totalCookies < 0) {
-    totalCookies = 0;
-  }
+  if (totalCookies < 0) totalCookies = 0;
 
-  /* This below: I asked for help :) */
   greenElement.style.width = `${healthPercentage}%`;
   redElement.style.width = `${100 - healthPercentage}%`;
-
-  /* console.log(`--- ${player.playerIdentifier} Stats ---`);
-  console.log(`Total Cookies: ${player.totalScore}`);
-  console.log(`Health: ${healthPercentage}%`); */
 }
 
 function bake(player) {
   player.updateScore(5);
-  if (moneyActive) {
-    moneyEarned += 1;
-  }
+  if (moneyActive) moneyEarned += 1;
+
   displayStats(player);
   updateEarnedMoney();
   gameOver();
@@ -60,9 +51,8 @@ function bake(player) {
 
 function smack(player) {
   player.loseHealth(15);
-  if (moneyActive) {
-    moneyEarned += 2;
-  }
+  if (moneyActive) moneyEarned += 2;
+
   displayStats(player);
   updateEarnedMoney();
   gameOver();
@@ -75,18 +65,14 @@ function consume(player) {
     player.gainHealth(10);
     player.totalScore -= costToConsume;
 
-    if (player.totalHealth > 100) {
-      player.totalHealth = 100;
-    }
-
-    if (moneyActive) {
-      moneyEarned += 5;
-    }
+    if (player.totalHealth > 100) player.totalHealth = 100;
+    if (moneyActive) moneyEarned += 5;
   } else {
     alert(`${player.id} doesn't have enough cookies to consume!`);
   }
 
   displayStats(player);
+  updateEarnedMoney();
   gameOver();
 }
 
@@ -120,10 +106,8 @@ function gameOver() {
     const gameOverText = document.querySelector("#gameOverText");
     const gameOverDetails = document.querySelector("#gameOverDetails");
 
-    /* Added text in already existing <p> elements because of the reason stated in the cookie-clicker.html. */
     gameOverText.textContent = `${winner} WINS! 🎉`;
     gameOverDetails.textContent = reason;
-
     gameOverElement.style.display = "flex";
   }
 }
@@ -147,7 +131,6 @@ document
   .querySelector("#consumeP2")
   .addEventListener("click", () => consume(PLAYER_TWO));
 
-// To go back to Main Menu
 $("#go-back").on("click", () => {
   window.location.href = "../main-menu/main-menu.html";
 });

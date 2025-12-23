@@ -48,6 +48,9 @@ const avatar = document.querySelector(".player-card .avatar");
 const playerName = document.querySelector(".player-card h2");
 const statsList = document.querySelector(".player-card .stats ul");
 
+const moneyDisplay = document.querySelector("#moneyEarned");
+moneyDisplay.textContent = Number(localStorage.getItem("moneyEarned")) || 0;
+
 // MOVE AFTERWARDS
 let spellList = [];
 
