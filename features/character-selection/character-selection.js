@@ -105,7 +105,7 @@ function renderPage() {
   characters.forEach(async (character) => {
     const mySon = await fetchCharacters(character);
     const html = renderCharacter(mySon);
-    document.querySelector(".character-grid").append(html);
+    $(".character-grid").append(html);
   });
 }
 
