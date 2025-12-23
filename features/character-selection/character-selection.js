@@ -105,7 +105,9 @@ function renderPage() {
   characters.forEach(async (character) => {
     const mySon = await fetchCharacters(character);
     const html = renderCharacter(mySon);
-    $(".character-grid").append(html);
+    document
+      .querySelector(".character-grid")
+      .insertAdjacentHTML("beforeend", html);
   });
 }
 
