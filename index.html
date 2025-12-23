@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final Project - Web 01</title>
+  </head>
+  <script>
+    const savedP1 = JSON.parse(localStorage.getItem("p1Character"));
+    const savedP2 = JSON.parse(localStorage.getItem("p2Character"));
+    const activePlayer = JSON.parse(localStorage.getItem("activePlayer"));
+
+    if ((savedP1 || savedP2) && activePlayer) {
+      window.location.href = "./features/main-menu/main-menu.html";
+    } else {
+      window.location.href =
+        "./features/character-selection/character-selection.html";
+    }
+  </script>
+  <body></body>
+</html>

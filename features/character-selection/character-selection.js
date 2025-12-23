@@ -2,59 +2,6 @@ import { PLAYER_ONE, PLAYER_TWO } from "../../constants/players.js";
 import { fetchCharacters } from "../../services/character-api.js";
 import { sortCharactersByName } from "../../utils/characters-sorters.js";
 
-// Clear local storage on reload.
-localStorage.clear();
-
-/**
- * Logic to dynamically display cute lil guys
- */
-function renderCharacter(character) {
-  return `
-    <div class="card">
-      <img src="${character.sprites.front_default}" class="avatar"></img>
-      <div class="name">${character.name}</div>
-    </div>
-  `;
-}
-
-const characters = [
-  "ditto",
-  "pikachu",
-  "bulbasaur",
-  "charmander",
-  "squirtle",
-  "eevee",
-  "jigglypuff",
-  "meowth",
-  "snorlax",
-  "togepi",
-  "magikarp",
-  "mewtwo",
-  "lapras",
-  "gengar",
-  "psyduck",
-  "vulpix",
-  "abra",
-  "growlithe",
-  "pidgey",
-  "zubat",
-  "onix",
-  "cubone",
-  "machop",
-  "gastly",
-];
-
-function renderPage() {
-  characters.forEach(async (character) => {
-    const mySon = await fetchCharacters(character);
-    const html = renderCharacter(mySon);
-    $(".character-grid").append(html);
-  });
-}
-
-sortCharactersByName(characters);
-renderPage();
-
 const p1Front = document.querySelector("#p1Front");
 const p2Front = document.querySelector("#p2Front");
 
@@ -115,6 +62,56 @@ function loadSavedCharacters() {
 
 loadSavedCharacters();
 
+/**
+ * Logic to dynamically display cute lil guys
+ */
+function renderCharacter(character) {
+  return `
+    <div class="card">
+      <img src="${character.sprites.front_default}" class="avatar"></img>
+      <div class="name">${character.name}</div>
+    </div>
+  `;
+}
+
+const characters = [
+  "ditto",
+  "pikachu",
+  "bulbasaur",
+  "charmander",
+  "squirtle",
+  "eevee",
+  "jigglypuff",
+  "meowth",
+  "snorlax",
+  "togepi",
+  "magikarp",
+  "mewtwo",
+  "lapras",
+  "gengar",
+  "psyduck",
+  "vulpix",
+  "abra",
+  "growlithe",
+  "pidgey",
+  "zubat",
+  "onix",
+  "cubone",
+  "machop",
+  "gastly",
+];
+
+function renderPage() {
+  characters.forEach(async (character) => {
+    const mySon = await fetchCharacters(character);
+    const html = renderCharacter(mySon);
+    $(".character-grid").append(html);
+  });
+}
+
+sortCharactersByName(characters);
+renderPage();
+
 document.querySelector(".character-grid").addEventListener("click", (event) => {
   // Checks where the user clicked in the grid.
   // Looked online for this one. 😊
@@ -149,11 +146,13 @@ document.querySelector(".character-grid").addEventListener("click", (event) => {
     p1Selected = character;
     p1SelectedName = characterName;
 
-    localStorage.setItem("p1Character", JSON.stringify({
-      name: characterName,
-      img: characterImage
-    }));
-
+    localStorage.setItem(
+      "p1Character",
+      JSON.stringify({
+        name: characterName,
+        img: characterImage,
+      })
+    );
   } else if (currentSelector === "P2") {
     if (p2Selected) {
       p2Selected.style.background = "";
@@ -173,11 +172,13 @@ document.querySelector(".character-grid").addEventListener("click", (event) => {
     p2Selected = character;
     p2SelectedName = characterName;
 
-    localStorage.setItem("p2Character", JSON.stringify({
-      name: characterName,
-      img: characterImage
-    }));
-
+    localStorage.setItem(
+      "p2Character",
+      JSON.stringify({
+        name: characterName,
+        img: characterImage,
+      })
+    );
   }
 
   const frontElement = currentSelector === "P1" ? p1Front : p2Front;
