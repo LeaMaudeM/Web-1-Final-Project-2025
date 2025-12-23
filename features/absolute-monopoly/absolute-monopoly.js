@@ -48,6 +48,9 @@ const avatar = document.querySelector(".player-card .avatar");
 const playerName = document.querySelector(".player-card h2");
 const statsList = document.querySelector(".player-card .stats ul");
 
+let moneyActive = true;
+let moneyEarned = Number(localStorage.getItem("moneyEarned")) || 0;
+
 const moneyDisplay = document.querySelector("#moneyEarned");
 moneyDisplay.textContent = Number(localStorage.getItem("moneyEarned")) || 0;
 
@@ -107,6 +110,11 @@ if (activePlayer) {
 npcAvatar.style.backgroundImage = `url(../../public/Backgrounds/WizardImage.png)`;
 npcAvatar.style.backgroundSize = "cover";
 npcAvatar.style.backgroundPosition = "center";
+
+function updateEarnedMoney() {
+  moneyDisplay.textContent = moneyEarned;
+  localStorage.setItem("moneyEarned", moneyEarned);
+}
 
 // .toFixed(2) is used to keep only two decimals.
 function updateStats() {
@@ -226,11 +234,22 @@ function sellCandies() {
     startingFunds += transaction;
     startingInventory -= itemsSold;
 
+    if (moneyActive && itemsSold > 0) {
+      moneyEarned += Math.floor(transaction);
+      updateEarnedMoney();
+    }
+
     updateStats();
 
     if (!reached100Dollars && startingFunds >= 100) {
       reached100Dollars = true;
       showMessage("You have reached $100! Great start !!💰");
+
+      if (moneyActive) {
+        moneyEarned += 1;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -238,6 +257,12 @@ function sellCandies() {
     if (!reached500Dollars && startingFunds >= 500) {
       reached500Dollars = true;
       showMessage("$500 earned! Business is thriving !🔥");
+
+      if (moneyActive) {
+        moneyEarned += 5;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -245,6 +270,12 @@ function sellCandies() {
     if (!reached1000Dollars && startingFunds >= 1000) {
       reached1000Dollars = true;
       showMessage("$1000 ! You are now an industrial master! 👩‍🏭");
+
+      if (moneyActive) {
+        moneyEarned += 10;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -252,6 +283,12 @@ function sellCandies() {
     if (!reached10000Dollars && startingFunds >= 10000) {
       reached10000Dollars = true;
       showMessage("👑 $10 000 ! You are an ABSOLUTE MONOPOLY!");
+
+      if (moneyActive) {
+        moneyEarned += 20;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -276,6 +313,12 @@ function buyFactory() {
     if (!buildOneFactory && factory >= 1) {
       buildOneFactory = true;
       showMessage("🏭 Your first factory is up and running!");
+
+      if (moneyActive) {
+        moneyEarned += 1;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -283,6 +326,12 @@ function buyFactory() {
     if (!buildFiveFactory && factory >= 5) {
       buildOneFactory = true;
       showMessage("Five factories producing nonstop! ⚙️");
+
+      if (moneyActive) {
+        moneyEarned += 5;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
@@ -290,6 +339,12 @@ function buyFactory() {
     if (!buildTenFactory && factory >= 10) {
       buildOneFactory = true;
       showMessage("Ten factories! You’re an empire now! 🚨");
+
+      if (moneyActive) {
+        moneyEarned += 10;
+        updateEarnedMoney();
+      }
+
       setTimeout(() => {
         getRandomSpell();
       }, 2500);
