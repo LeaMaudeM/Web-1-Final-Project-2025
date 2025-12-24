@@ -10,7 +10,7 @@ moneyDisplay.textContent = Number(localStorage.getItem("moneyEarned")) || 0;
 const shop = $("#shop");
 
 function updateMoneyDisplay() {
-  moneyDisplay.textContent = moneyEarned;
+  moneyDisplay.textContent = moneyEarned.toFixed(2);
   localStorage.setItem("moneyEarned", moneyEarned);
 }
 

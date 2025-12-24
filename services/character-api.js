@@ -1,3 +1,9 @@
+/**
+ * An async function that fetches character data from the PokeAPI based on the provided name.
+ * @param {string} name
+ * @returns {Promise<object|null>} The character data as a JSON object, or null if an error occurs.
+ */
+
 export async function fetchCharacters(name) {
   try {
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
